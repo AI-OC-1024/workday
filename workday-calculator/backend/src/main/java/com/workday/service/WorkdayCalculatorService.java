@@ -2,6 +2,7 @@ package com.workday.service;
 
 import com.workday.dto.DateCalculationRequest;
 import com.workday.dto.DateCalculationResponse;
+import com.workday.dto.HolidayCreateRequest;
 import com.workday.entity.City;
 import com.workday.entity.Holiday;
 import com.workday.repository.CityRepository;
@@ -130,5 +131,29 @@ public class WorkdayCalculatorService {
     
     public List<Holiday> getHolidaysByCity(String cityCode, Integer year) {
         return holidayRepository.findHolidaysByCityAndYear(cityCode, year);
+    }
+    
+    public Holiday createHoliday(HolidayCreateRequest request) {
+        // 验证城市是否存在
+        City city = cityRepository.findByCityCode(request.getCityCode())
+                .orElseThrow(() -> new RuntimeException("城市代码不存在: " + request.getCityCode()));
+        
+        // 检查该日期是否已存在节假日记录
+        List<Holiday> existingHolidays = holidayRepository.findHolidaysByCityAndDate(
+                request.getCityCode(), request.getHolidayDate());
+        
+        if (!existingHolidays.isEmpty()) {
+            throw new RuntimeException("该城市在此日期已存在节假日记录: " + request.getHolidayDate());
+        }
+        
+        // 创建新的节假日记录
+        Holiday holiday = new Holiday();
+        holiday.setCity(city);  // 设置City对象而不是cityCode字符串
+        holiday.setHolidayDate(request.getHolidayDate());
+        holiday.setHolidayName(request.getHolidayName());
+        holiday.setIsWorkday(request.getIsWorkday());
+        holiday.setYear(request.getHolidayDate().getYear());  // 从日期中提取年份
+        
+        return holidayRepository.save(holiday);
     }
 }

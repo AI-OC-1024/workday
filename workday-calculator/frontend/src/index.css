@@ -1,60 +1,46 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #f5f5f5;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+/* Ant Design 样式重置 */
+@import 'antd/dist/reset.css';
 
-.app-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 20px 0;
-  text-align: center;
-  margin-bottom: 24px;
-}
-
-.app-header h1 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 600;
-}
-
-.app-header p {
-  margin: 8px 0 0 0;
-  opacity: 0.9;
-}
-
-.main-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.calculation-card {
-  margin-bottom: 24px;
-}
-
-.result-card {
-  margin-top: 24px;
-}
-
-.holiday-list {
-  max-height: 400px;
-  overflow-y: auto;
-}
-
-.footer {
-  text-align: center;
-  padding: 24px 0;
-  color: #666;
-  border-top: 1px solid #e8e8e8;
-  margin-top: 48px;
+/* 自定义样式 */
+@layer components {
+  .app-header {
+    @apply bg-gradient-to-br from-blue-500 to-purple-600 text-white text-center;
+    padding: 20px 50px;
+  }
+  
+  .app-header h1 {
+    @apply text-white m-0 text-3xl font-bold;
+  }
+  
+  .app-header p {
+    @apply text-white/80 mt-2 mb-0 text-sm;
+  }
+  
+  .main-content {
+    @apply p-6 bg-gray-50 min-h-screen;
+  }
+  
+  .footer {
+    @apply text-center bg-white p-5;
+  }
+  
+  .calculation-card .ant-card-head {
+    @apply bg-gradient-to-r from-blue-400 to-blue-600;
+  }
+  
+  .calculation-card .ant-card-head-title {
+    @apply text-white font-bold;
+  }
+  
+  .result-card {
+    @apply mt-4 border-2 border-blue-500 rounded-lg;
+  }
+  
+  .holiday-list .ant-table-thead > tr > th {
+    @apply bg-gray-50 font-semibold;
+  }
 }

@@ -2,6 +2,7 @@ package com.workday.controller;
 
 import com.workday.dto.DateCalculationRequest;
 import com.workday.dto.DateCalculationResponse;
+import com.workday.dto.HolidayCreateRequest;
 import com.workday.entity.City;
 import com.workday.entity.Holiday;
 import com.workday.repository.CityRepository;
@@ -67,6 +68,17 @@ public class WorkdayController {
             LocalDate localDate = LocalDate.parse(date);
             boolean isWorkday = workdayCalculatorService.isWorkday(localDate, cityCode);
             return ResponseEntity.ok(isWorkday);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+    
+    @PostMapping("/holidays")
+    @Operation(summary = "创建节假日", description = "为指定城市创建新的节假日记录")
+    public ResponseEntity<Holiday> createHoliday(@Valid @RequestBody HolidayCreateRequest request) {
+        try {
+            Holiday holiday = workdayCalculatorService.createHoliday(request);
+            return ResponseEntity.ok(holiday);
         } catch (Exception e) {
             return ResponseEntity.badRequest().build();
         }
